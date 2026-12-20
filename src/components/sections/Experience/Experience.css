@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Experience — Clean Horizontal Timeline (alternating above/below)
+   ========================================================================== */
+
+.experience__header {
+  max-width: 640px;
+  margin-bottom: var(--space-10);
+}
+
+.experience__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+}
+
+.experience__title {
+  font-family: var(--font-h);
+  font-weight: var(--weight-bold);
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-5);
+}
+
+.experience__description {
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  max-width: 52ch;
+}
+
+/* --------------------------------------------------------------------------
+   Horizontal track
+   -------------------------------------------------------------------------- */
+
+.experience__track {
+  position: relative;
+  display: flex;
+  min-height: 340px;
+  padding-block: var(--space-6);
+}
+
+/* Center line */
+.experience__track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(167, 139, 250, 0.05),
+    rgba(167, 139, 250, 0.5) 20%,
+    rgba(129, 140, 248, 0.5) 80%,
+    rgba(129, 140, 248, 0.05)
+  );
+}
+
+.experience__item {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+}
+
+/* Node dot on the center line */
+.experience__node {
+  grid-row: 2;
+  justify-self: center;
+  align-self: center;
+  width: 11px;
+  height: 11px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   Milestone card
+   -------------------------------------------------------------------------- */
+
+.experience__card {
+  position: relative;
+  grid-column: 1;
+  width: 100%;
+  max-width: 215px;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-5);
+  background: linear-gradient(
+    165deg,
+    var(--color-surface-elevated),
+    var(--color-surface) 75%
+  );
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.experience__card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-border-hover);
+}
+
+.experience__item--top .experience__card {
+  grid-row: 1;
+  align-self: end;
+  margin-bottom: var(--space-6);
+}
+
+.experience__item--bottom .experience__card {
+  grid-row: 3;
+  align-self: start;
+  margin-top: var(--space-6);
+}
+
+.experience__card-number {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+  opacity: 0.75;
+}
+
+.experience__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: rgba(167, 139, 250, 0.07);
+  color: var(--color-primary);
+  margin-top: var(--space-2);
+}
+
+.experience__card-title {
+  font-family: var(--font-h);
+  font-size: 1.05rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  margin-top: var(--space-3);
+}
+
+.experience__card-tech {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--color-secondary);
+}
+
+.experience__card-desc {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — vertical timeline on smaller screens
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .experience__track {
+    flex-direction: column;
+    min-height: 0;
+    gap: var(--space-6);
+    padding-block: var(--space-4) 0;
+  }
+
+  /* Vertical line on the left */
+  .experience__track::before {
+    left: 1.15rem;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    height: auto;
+    transform: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(167, 139, 250, 0.5),
+      rgba(129, 140, 248, 0.15)
+    );
+  }
+
+  .experience__item {
+    display: block;
+    padding-left: 3.25rem;
+  }
+
+  .experience__node {
+    position: absolute;
+    left: 0.6rem;
+    top: 2rem;
+  }
+
+  .experience__card {
+    max-width: none;
+    align-items: flex-start;
+    text-align: left;
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .experience__item--top .experience__card,
+  .experience__item--bottom .experience__card {
+    grid-row: auto;
+    align-self: auto;
+    margin: 0;
+  }
+
+  .experience__icon {
+    margin-top: 0;
+  }
+}

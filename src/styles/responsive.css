@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Responsive Styles — breakpoints and adaptive behavior
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Breakpoints used across the site:
+   - sm:  640px  (large phones)
+   - md:  768px  (tablets — mobile nav kicks in, matching original)
+   - lg:  1024px (laptops)
+   - xl:  1280px (desktops)
+   - xxl: 1536px (wide screens)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  :root {
+    --section-padding: clamp(4rem, 14vw, 7rem);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: clamp(3.5rem, 16vw, 5rem);
+    --container-padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --container-padding: 1rem;
+  }
+}
+
+/* Touch devices: enlarge tap targets */
+@media (pointer: coarse) {
+  button,
+  a {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,316 @@
+/* ==========================================================================
+   Projects — Editorial Showcase with Mixed Layouts
+   ========================================================================== */
+
+.projects__header {
+  max-width: 640px;
+  margin-bottom: var(--space-10);
+}
+
+.projects__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+}
+
+.projects__title {
+  font-family: var(--font-h);
+  font-weight: var(--weight-bold);
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-5);
+}
+
+.projects__description {
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  max-width: 52ch;
+}
+
+/* --------------------------------------------------------------------------
+   Project rows
+   -------------------------------------------------------------------------- */
+
+.projects__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4rem, 10vw, 8rem);
+}
+
+.project {
+  display: grid;
+  align-items: center;
+}
+
+.project__media {
+  display: block;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.project__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform var(--transition-slow);
+}
+
+.project__media:hover img {
+  transform: scale(1.03);
+}
+
+/* --------------------------------------------------------------------------
+   Meta block
+   -------------------------------------------------------------------------- */
+
+.project__meta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+}
+
+.project__number {
+  position: absolute;
+  top: -0.35em;
+  right: 0;
+  font-family: var(--font-h);
+  font-size: clamp(5rem, 9vw, 8rem);
+  font-weight: var(--weight-black);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+  opacity: 0.05;
+  user-select: none;
+  pointer-events: none;
+}
+
+.project__category {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.project__name {
+  font-family: var(--font-h);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.project__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-h);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.project__btn--primary {
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  background: rgba(167, 139, 250, 0.08);
+  color: var(--color-text);
+}
+
+.project__btn--primary:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  background: rgba(167, 139, 250, 0.16);
+}
+
+.project__btn--secondary {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.project__btn--secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-hover);
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* --------------------------------------------------------------------------
+   01 — Featured: image left (larger), info right
+   -------------------------------------------------------------------------- */
+
+.project--featured {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.project--featured .project__media {
+  aspect-ratio: 16 / 11;
+}
+
+/* --------------------------------------------------------------------------
+   02 — Alternating: info left, image right (larger)
+   -------------------------------------------------------------------------- */
+
+.project--reverse {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.project--reverse .project__media {
+  aspect-ratio: 16 / 11;
+}
+
+.project--reverse .project__meta {
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   03 — Wide preview with overlapping info panel
+   -------------------------------------------------------------------------- */
+
+.project--wide {
+  position: relative;
+  display: block;
+}
+
+.project__media--wide {
+  aspect-ratio: 21 / 9;
+  width: 100%;
+}
+
+.project__panel {
+  position: absolute;
+  left: clamp(1.5rem, 4vw, 3rem);
+  bottom: clamp(1.5rem, 4vw, 3rem);
+  max-width: 420px;
+  padding: var(--space-6) var(--space-7);
+  background: rgba(23, 21, 31, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.project__panel .project__meta {
+  padding-block: 0;
+}
+
+.project__panel .project__number {
+  top: -0.2em;
+  right: auto;
+  left: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — tablet
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .project--featured,
+  .project--reverse {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .project__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .project--reverse .project__meta {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .project__media--wide {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile — stacked, image always on top
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .projects__list {
+    gap: var(--space-9);
+  }
+
+  .project {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project__media {
+    order: -1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .project__media--wide {
+    aspect-ratio: 4 / 3;
+  }
+
+  .project__meta {
+    padding-block: var(--space-5);
+    padding-right: 4.5rem; /* keep clear of the ghost number */
+  }
+
+  .project__number {
+    font-size: 4.5rem;
+    top: -0.1em;
+  }
+
+  .project__panel {
+    position: static;
+    max-width: none;
+    margin-top: calc(-1 * var(--space-8));
+    margin-inline: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .project__panel .project__number {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .project__media,
+  .project__media--wide {
+    aspect-ratio: 1 / 1;
+  }
+
+  .project__name {
+    font-size: 1.5rem;
+  }
+
+  .project__btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

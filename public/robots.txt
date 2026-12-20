@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmed-portfolio-rust.vercel.app/sitemap.xml
